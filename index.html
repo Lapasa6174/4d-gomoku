@@ -81,6 +81,7 @@ h2{font-size:15px;font-weight:700;margin-bottom:8px}
 #info{padding:10px 2px 0;min-height:62px}
 #info button{border-width:2px;font-weight:700;margin:0 6px 4px 0}
 #info .w{border-color:#2f9e44}#info .b{border-color:#ae3ec9}
+#lv{padding:2px 12px;border:1.5px solid var(--ink);border-radius:99px;font-weight:700;font-size:14px;white-space:nowrap}
 #turn{display:flex;align-items:center;gap:8px;font-weight:700}
 .dot{width:22px;height:22px;border-radius:50%;flex:none;display:grid;place-items:center;color:#fff;font-size:15px;line-height:1;font-weight:700}
 .dot.a{background:var(--p1)}.dot.b{background:var(--p2)}
@@ -153,6 +154,7 @@ dialog h2{font-size:19px}dialog p{margin-bottom:18px}dialog .endp{justify-conten
 <dialog id="ask" aria-labelledby="ask-t"><h2 id="ask-t"></h2><p id="ask-m"></p><div class="endp"><button id="ask-no" autofocus onclick="$('ask').close()">戻る</button><button class="main" id="ask-yes"></button></div></dialog>
 <header id="hd">
   <h1>4次元四目並べ</h1>
+  <span id="lv" hidden></span>
   <div id="turn" role="status"></div>
   <div id="clk" class="sg"></div>
   <button id="undo" onclick="doUndo()">1手戻す</button>
@@ -699,6 +701,7 @@ function paint(){
   $('put').disabled=!(canAct()&&cur&&canPlace(...cur));
 }
 function render(){
+  $('lv').hidden=!started||mode!=='ai';$('lv').textContent='AI：'+DNM[diff];
   $('board').style.setProperty('--turn',A_col());
   $('turn').innerHTML=!started?'':over?result:dot(cp)+(mode==='pvp'?SY[cp]+'の番':aiT?'AIが考えています':'あなたの番');
   $('undo').hidden=!started||over;$('undo').disabled=over||aiT||hist.length<(mode==='ai'&&pSide===1?2:1);
