@@ -138,6 +138,7 @@ dialog h2{font-size:19px}dialog p{margin-bottom:18px}dialog .endp{justify-conten
 #rules{border-top:1px solid var(--line);margin-top:22px;padding-top:12px;max-width:70ch}
 #rules p{margin-top:8px}
 @media(max-width:600px){h1{font-size:17px}header{gap:6px}header button{padding:4px 8px;font-size:14px}#c3{height:min(68vh,105vw)}}
+@media(max-width:600px){#vw.pl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));width:100%}#vw.pl>span{grid-column:1/-1}#vw.pl>button{padding-inline:0}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -747,7 +748,7 @@ function drawView(){
      +'<div class="row"><span>格子を重ねる</span>'+[['e','辺'],['f','面'],['c','体']].map(([k,l])=>btn(l,S4[k],`S4.${k}=!S4.${k};drawView();redraw3()`)).join('')+'</div>';
   }
   $('rot').hidden=VM!==2;$('rot').innerHTML=VM===2?[3,4,5].map(rot).join(''):'';
-  $('vw').innerHTML=h;$('adjb').innerHTML=a;
+  $('vw').innerHTML=h;$('vw').classList.toggle('pl',!VM);$('adjb').innerHTML=a;
 }
 function vTap(i){if(vsel<0)vsel=i;else{if(vsel!==i)[V[vsel],V[i]]=[V[i],V[vsel]];vsel=-1;}drawView();render();}
 function vPlane(a,b){const r=[0,1,2,3].filter(k=>k!==a&&k!==b);V=[r[1],r[0],a,b];vsel=-1;drawView();render();}
